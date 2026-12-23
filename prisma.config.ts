@@ -9,8 +9,10 @@ export default defineConfig({
     path: "prisma/migrations",
   },
   datasource: {
-    // Perintah migrasi (migrate deploy) memakai koneksi direct (tanpa -pooler).
-    // Di lokal DIRECT_URL boleh kosong, otomatis memakai DATABASE_URL.
-    url: process.env["DIRECT_URL"] ?? process.env["DATABASE_URL"],
+    // Migrasi memakai koneksi direct; query aplikasi memakai DATABASE_URL pooled.
+    url:
+      process.env["DIRECT_URL"] ??
+      process.env["DATABASE_URL_UNPOOLED"] ??
+      process.env["DATABASE_URL"],
   },
 });
